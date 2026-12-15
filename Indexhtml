@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAMER PERU EARN PRO</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+_{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0c29;color:white;margin:0;padding:15px;padding-bottom:110px}
+.card{background:linear-gradient(135deg,#dc2626,#f59e0b);padding:18px;border-radius:18px;margin:12px 0}
+.card h1{font-size:34px;margin:5px 0}
+.btn{background:white;color:#b91c1c;border:none;padding:13px;width:100%;border-radius:12px;font-weight:bold;cursor:pointer}
+.btn-blue{background:linear-gradient(90deg,#dc2626,#f59e0b);color:white;border:none;padding:13px;width:100%;border-radius:12px;font-weight:bold;margin-top:10px;cursor:pointer}
+.task{background:#1e1b4b;padding:13px;border-radius:14px;margin:9px 0;display:flex;justify-content:space-between;align-items:center}
+.task button{background:#22c55e;color:white;border:none;padding:9px 14px;border-radius:10px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;background:#1e1b4b;color:white}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1e1b4b;display:flex;justify-content:space-around;padding:10px 0;z-index:99}
+.nav span{font-size:11px;text-align:center;cursor:pointer}
+.peru{background:#fef3c7;color:#92400e;padding:8px;border-radius:10px;text-align:center;font-weight:bold}
+.adbox{background:#111827;border:1px dashed #f59e0b;padding:12px;border-radius:12px;text-align:center;margin:10px 0;font-size:12px;color:#fde68a}
+.roulette{width:180px;height:180px;border-radius:50%;background:conic-gradient(#ef4444 0 45deg,#f59e0b 45deg 90deg,#22c55e 90deg 135deg,#3b82f6 135deg 180deg,#a855f7 180deg 225deg,#ec4899 225deg 270deg,#eab308 270deg 315deg,#14b8a6 315deg 360deg);margin:15px auto;display:flex;align-items:center;justify-content:center;transition:transform 3s}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.cal div{background:#1e1b4b;padding:10px;border-radius:10px;text-align:center;font-size:12px}
+.cal .hoy{background:#22c55e;font-weight:bold}
+.cal .done{background:#dc2626}
+.hist{font-size:13px}
+.hist div{border-bottom:1px solid #334155;padding:8px 0;display:flex;justify-content:space-between}
+.tab{display:none}
+.tab.active{display:block}
+.promo{background:linear-gradient(135deg,#7c3aed,#ec4899);padding:15px;border-radius:15px;margin:12px 0}
+.direct{background:#052e16;border:1px solid #22c55e;padding:15px;border-radius:15px;margin:12px 0}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:space-between"><h2>GRAMER<br>PERU EARN PRO</h2><span onclick="showTab('perfil')">PERFIL</span></div>
+<div class="peru">GANA - ANUNCIOS - RULETA - CHECK DIARIO - CODIGOS - PROMOCIONA - MONETIZA</div>
+<div class="card">
+<small>Saldo Disponible</small>
+<h1 id="saldo">$12.50 USD</h1>
+<p>Equivale a S/ 47.50 | Hoy: +$1.80 | Racha: 5 dias | Nivel: Oro</p>
+<button class="btn" onclick="retirar()">RETIRAR - PAGO DIRECTO</button>
+<p style="font-size:12px">USDT $0.30 | Yape S/1 | PayPal $0.10 | Binance $1 | Pago en 10 min</p>
+</div>
+<div class="adbox">
+ANUNCIO - Mira 15s y gana +$0.05
+<br><button onclick="verAnuncio('Adsterra',0.05)" style="background:#f59e0b;border:none;padding:8px 15px;border-radius:8px;font-weight:bold;margin-top:6px">VER ANUNCIO</button>
+<div id="adsterra-slot"></div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="btn-blue" onclick="showTab('inicio')">Inicio</button>
+<button class="btn-blue" onclick="showTab('perfil')">Perfil / Historial</button>
+<button class="btn-blue" onclick="showTab('ruleta')">Ruleta</button>
+<button class="btn-blue" onclick="showTab('calendario')">Check Diario</button>
+<button class="btn-blue" onclick="showTab('codigos')">Codigos</button>
+</div>
+<div id="tab-inicio" class="tab active">
+<h3>Tareas + Anuncios</h3>
+<div class="task"><div><b>Ver Videos</b><br><small>3 videos 30s</small></div><button onclick="tarea('Video',0.20)">+$0.20</button></div>
+<div class="task"><div><b>Ver Anuncio AdMob</b><br><small>15s - Google AdMob</small></div><button onclick="verAnuncio('AdMob',0.10)">+$0.10</button></div>
+<div class="task"><div><b>Ver Anuncio Adsterra</b><br><small>Pop / Banner</small></div><button onclick="verAnuncio('Adsterra',0.08)">+$0.08</button></div>
+<div class="task"><div><b>Ver Anuncio Monetag</b><br><small>Push / Interstitial</small></div><button onclick="verAnuncio('Monetag',0.07)">+$0.07</button></div>
+<div class="task"><div><b>Ver Anuncio PropellerAds</b></div><button onclick="verAnuncio('Propeller',0.06)">+$0.06</button></div>
+<div class="task"><div><b>Encuesta</b><br><small>2 min</small></div><button onclick="tarea('Encuesta',0.80)">+$0.80</button></div>
+<div class="task"><div><b>Juegos Online</b></div><button onclick="tarea('Juego',0.40)">+$0.40</button></div>
+<div class="task"><div><b>Quiz Diario</b></div><button onclick="tarea('Quiz',0.30)">+$0.30</button></div>
+<div class="task"><div><b>Invitar Amigo Real</b><br><small>Solo cobra si hace 5 tareas</small></div><button onclick="tarea('Referido',1.20)">+$1.20</button></div>
+<div class="adbox">ANUNCIO 2 - ADMOB / MONETAG<br><button onclick="verAnuncio('Monetag',0.07)" style="background:#22c55e;border:none;padding:8px 15px;border-radius:8px;font-weight:bold;margin-top:6px;color:white">VER Y GANAR +$0.07</button></div>
+<div style="background:#1e1b4b;padding:15px;border-radius:15px">
+<h3>Tu Link de Referido GRAMER</h3>
+<p id="link" style="background:#0f0c29;padding:10px;border-radius:10px;word-break:break-all">https://t.me/GramerPeruEarnBot?start=123456</p>
+<button class="btn-blue" onclick="copiar()">COPIAR LINK</button>
+<button class="btn-blue" style="background:#25D366" onclick="compartirWhats()">COMPARTIR POR WHATSAPP</button>
+<p>Ganas $1.20 por cada amigo real que haga 5 tareas</p>
+</div>
+<div class="promo">
+<h3>PROMOCIONA TU CANAL / NEGOCIO</h3>
+<p>Promociona a 1245 usuarios reales de GRAMER.</p>
+<select id="tipoPromo"><option>Canal Telegram - $5 / 24h - 500 vistas</option><option>TikTok - $8 / 24h - 800 vistas</option><option>Grupo WhatsApp - $6 / 24h</option><option>Negocio Local Peru - $10 / 48h</option><option>Tu Bot - $7 / 24h</option></select>
+<input id="linkPromo" placeholder="Link de tu canal - Ej: https://t.me/tucanal">
+<input id="descPromo" placeholder="Que ofreces? Ej: Ropa, Comida...">
+<button class="btn" onclick="comprarPromo()">PAGAR Y PROMOCIONAR AHORA</button>
+<p style="font-size:12px">Pagos: Yape / Plin / USDT / Binance / PayPal</p>
+</div>
+<div style="background:#1e1b4b;padding:15px;border-radius:15px">
+<h3>MONETIZA TU CANAL</h3>
+<p>Si tienes +100 miembros, te pagamos por poner anuncios.</p>
+<input id="miCanal" placeholder="Tu canal - Ej: @miCanal">
+<input id="miembros" placeholder="Cuantos miembros? Ej: 500">
+<select id="planMono"><option>Basico - 1 anuncio/dia - Ganas $2/dia</option><option>Pro - 3 anuncios/dia - Ganas $5/dia</option><option>Premium - 5 anuncios/dia - Ganas $9/dia</option></select>
+<button class="btn-blue" onclick="monetizar()">QUIERO MONETIZAR MI CANAL</button>
+</div>
+<div class="direct">
+<h3>GANA POR SUBIR A TUS REDES - PAGO DIRECTO</h3>
+<div class="task"><div><b>Subir a TikTok</b><br><small>Video GRAMER + link</small></div><button onclick="subirRed('TikTok',0.50)">+$0.50</button></div>
+<div class="task"><div><b>Instagram</b><br><small>Historia + Reels</small></div><button onclick="subirRed('Instagram',0.40)">+$0.40</button></div>
+<div class="task"><div><b>WhatsApp Estado</b><br><small>Estado 24h</small></div><button onclick="subirRed('WhatsApp',0.25)">+$0.25</button></div>
+<div class="task"><div><b>Facebook</b></div><button onclick="subirRed('Facebook',0.35)">+$0.35</button></div>
+<div class="task"><div><b>YouTube Shorts</b></div><button onclick="subirRed('YouTube',0.60)">+$0.60</button></div>
+<input id="linkPrueba" placeholder="Pega aqui el link de tu publicacion como prueba">
+<button class="btn-blue" style="background:#22c55e" onclick="verificarPrueba()">ENVIAR PRUEBA - PAGO DIRECTO</button>
+<p style="font-size:12px">Si tu prueba es real, te pagamos en 10 min. Captura falsa = BANEADO</p>
+</div>
+<div style="background:#1e1b4b;padding:15px;border-radius:15px;margin-top:15px">
+<h3>Vincular Cuentas para Cobrar</h3>
+<input id="usdt" placeholder="Wallet USDT TRC20 - Ej: Txxxx...">
+<input id=" yape" placeholder="Numero Yape - Ej: 987654321">
+<input id="plin" placeholder="Numero Plin (opcional)">
+<input id=" paypal" placeholder="Correo PayPal">
+<input id=" binance" placeholder="ID Binance / Correo">
+<button class="btn-blue" onclick="vincular()">VINCULAR TODO</button>
+<p style="font-size:12px;color:#fca5a5">1 cuenta por persona, por Yape, por Wallet. Multicuentas = BANEADO y saldo $0</p>
+</div>
+<div style="background:#1e1b4b;padding:15px;border-radius:15px;margin-top:15px">
+<h3>Retiros - Pago Directo</h3>
+<p>USDT TRC20: Minimo $0.30 - 5 min</p>
+<p>Yape / Plin: Minimo S/1.00 sol - 10 min</p>
+<p>PayPal: Minimo $0.10 - Instantaneo</p>
+<p>Binance: Minimo $1.00 - 2 min</p>
+</div>
+</div>
+<div id="tab-perfil" class="tab">
+<h3>Mi Perfil GRAMER</h3>
+<div style="background:#1e1b4b;padding:15px;border-radius:15px">
+<p><b>@CarlosM</b> | ID: 123456 | Nivel: Oro</p>
+<p>Saldo: <b id="saldo2">$12.50</b> | Total Ganado: $84.20 | Total Retirado: $71.70</p>
+<p>Referidos: 12 | Tareas: 48 | Racha: 5 dias</p>
+<p>Yape: 987xxx321 | USDT: Txxx...8821 | PayPal: carxxx@gmail.com</p>
+<button class="btn-blue" onclick="alert('Cuentas editadas')">EDITAR CUENTAS</button>
+</div>
+<h3>Historial de Movimientos</h3>
+<div class="hist" id="historial" style="background:#1e1b4b;padding:12px;border-radius:14px">
+<div><span>Video - 14/12 10:00</span><b style="color:#22c55e">+$0.20</b></div>
+<div><span>Anuncio AdMob - 14/12 09:45</span><b style="color:#22c55e">+$0.10</b></div>
+<div><span>Ruleta - 14/12 09:30</span><b style="color:#22c55e">+$0.50</b></div>
+<div><span>Check Diario Dia 5 - 14/12 09:00</span><b style="color:#22c55e">+$0.30</b></div>
+<div><span>Codigo GRAMER50 - 13/12</span><b style="color:#22c55e">+$0.50</b></div>
+<div><span>Referido @AnaL - 13/12</span><b style="color:#22c55e">+$1.20</b></div>
+<div><span>Retiro Yape - 12/12</span><b style="color:#ef4444">-$10.00</b></div>
+<div><span>TikTok Subida - 12/12</span><b style="color:#22c55e">+$0.50</b></div>
+</div>
+<button class="btn-blue" onclick="alert('Historial completo exportado')">DESCARGAR HISTORIAL</button>
+</div>
+<div id="tab-ruleta" class="tab">
+<h3>Ruleta de la Suerte - 1 giro gratis al dia</h3>
+<div class="roulette" id="ruleta"><div style="background:black;padding:20px;border-radius:50%;font-size:30px">R</div></div>
+<p style="text-align:center">Premios: $0.10 | $0.20 | $0.30 | $0.50 | $1.00 | $2.00 | Jackpot $5</p>
+<button class="btn-blue" onclick="girar()">GIRAR RULETA</button>
+<p id="resultadoRuleta" style="text-align:center;font-weight:bold"></p>
+<p style="text-align:center;font-size:12px">Giros hoy: 1/1 gratis | Compra giro extra: $0.10</p>
+</div>
+<div id="tab-calendario" class="tab">
+<h3>Check Diario - Calendario GRAMER</h3>
+<p>Entra cada dia y gana mas. Si fallas un dia, se reinicia.</p>
+<div class="cal">
+<div class="done">Lun<br>+$0.10 OK</div><div class="done">Mar<br>+$0.15 OK</div><div class="done">Mie<br>+$0.20 OK</div><div class="done">Jue<br>+$0.25 OK</div><div class="hoy">Vie<br>+$0.30 HOY</div><div>Sab<br>+$0.40</div><div>Dom<br>+$0.50</div>
+</div>
+<div class="cal">
+<div>Lun 2<br>+$0.50</div><div>Mar<br>+$0.60</div><div>Mie<br>+$0.70</div><div>Jue<br>+$0.80</div><div>Vie<br>+$0.90</div><div>Sab<br>+$1.00</div><div>Dom<br>+$2.00</div>
+</div>
+<button class="btn-blue" onclick="checkDiario()">HACER CHECK HOY - +$0.30</button>
+<p style="text-align:center">Racha: 5 dias | 7 dias seguidos: +$0.50 bono | 30 dias: +$5</p>
+</div>
+<div id="tab-codigos" class="tab">
+<h3>Codigos de Canje GRAMER</h3>
+<p>Canjea codigos que publicamos en el canal y gana al instante.</p>
+<input id="codigo" placeholder="Escribe tu codigo - Ej: GRAMER50">
+<button class="btn-blue" onclick="canjear()">CANJEAR CODIGO</button>
+<div style="background:#1e1b4b;padding:12px;border-radius:12px;margin-top:10px">
+<p><b>Codigos activos:</b></p>
+<p>GRAMER50 = $0.50 | GRAMER100 = $1.00 | PERU2026 = $0.30 | NAVIDAD = $2.00 | BIENVENIDO = $0.20</p>
+<p style="font-size:12px">Cada codigo solo 1 vez por persona. Codigos falsos = baneo.</p>
+</div>
+<h3>Tus Codigos Canjeados</h3>
+<p>GRAMER50 OK +$0.50 | BIENVENIDO OK +$0.20</p>
+</div>
+<div class="nav"><span onclick="showTab('inicio')">Inicio</span><span onclick="showTab('perfil')">Perfil</span><span onclick="showTab('ruleta')">Ruleta</span><span onclick="showTab('calendario')">Calendario</span><span onclick="showTab('codigos')">Codigos</span></div>
+<script>
+let saldo=12.50;
+const tg=window.Telegram.WebApp; http://tg.expand();
+function addHist(texto,monto,esPositivo){let h=document.getElementById('historial'); let div=document.createElement('div'); http://div.innerHTML='<span>'+texto+'</span><b style="color:'+(esPositivo?'#22c55e':'#ef4444')+'">'+(esPositivo?'+':'-')+'$'+monto.toFixed(2)+'</b>'; http://h.prepend(div);}
+function updateSaldo(){document.getElementById('saldo').innerText=' $'+saldo.toFixed(2)+' USD'; http://document.getElementById('saldo2').innerText='$'+saldo.toFixed(2);}
+function tarea(t,m){saldo+=m; updateSaldo(); addHist(t+' - Ahora',m,true); http://tg.showAlert('Ganaste + $'+m+' por '+t);} function verAnuncio(red,m){tg.showAlert('Viendo anuncio de '+red+'... Espera 15s'); setTimeout(()=>{saldo+=m; updateSaldo(); addHist('Anuncio '+red,m,true); http://tg.showAlert('Anuncio visto. Ganaste +$'+m);},3000);}
+function girar(){let premios=[0.10,0.20,0.30,0.50,1.00,0.10,0.20,2.00]; let premio=premios[Math.floor(Math.random()_premios.length)]; let deg=360_5+Math.floor(Math.random()_360); http://document.getElementById('ruleta').style.transform='rotate('+deg+'deg)'; setTimeout(()=>{saldo+=premio; updateSaldo(); addHist('Ruleta',premio,true); http://document.getElementById('resultadoRuleta').innerText='Ganaste $'+premio; http://tg.showAlert('Ruleta: Ganaste $'+premio);},3100);}
+function checkDiario(){saldo+=0.30; updateSaldo(); addHist('Check Diario Dia 5',0.30,true); http://tg.showAlert('Check Diario hecho! +$0.30. Racha 5 dias. Manana + $0.40');} function canjear(){let codigos={GRAMER50:0.50,GRAMER100:1.00,PERU2026:0.30,NAVIDAD:2.00,BIENVENIDO:0.20}; let c=document.getElementById('codigo').value.toUpperCase().trim(); if(codigos[c]){saldo+=codigos[c]; updateSaldo(); addHist('Codigo '+c,codigos[c],true); http://tg.showAlert('Codigo valido! +$'+codigos[c]);} else http://tg.showAlert('Codigo invalido o ya usado');}
+function showTab(id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); http://document.getElementById('tab-'+id).classList.add('active');}
+function retirar(){let m=prompt('Metodo: usdt / yape / paypal / binance'); let mins={usdt:0.30,yape:1,plin:1,paypal:0.10,binance:1}; if(saldo<mins[m]){tg.showAlert('Minimo '+m+' es '+mins[m]);return;} http://tg.showAlert('Retiro $'+saldo.toFixed(2)+' por '+m+' - Pago Directo en 10 min');}
+function copiar(){navigator.clipboard.writeText(document.getElementById('link').innerText); http://tg.showAlert('Link GRAMER copiado!');}
+function compartirWhats(){let link=document.getElementById('link').innerText; http://window.open('https://wa.me/?text='+encodeURIComponent('Gana dinero real en Peru con GRAMER PERU EARN Unete: '+link));}
+function subirRed(red,m){tg.showAlert('Para ganar por '+red+': 1. Descarga video GRAMER 2. Subelo 3. Pega link abajo y Enviar Prueba. Pago en 10 min.');}
+function verificarPrueba(){let l=document.getElementById('linkPrueba').value; if(!l){tg.showAlert('Pega el link primero');return;} http://tg.showAlert('Prueba enviada. Admin revisara y pagara directo en 10 min.');}
+function comprarPromo(){let link=document.getElementById('linkPromo').value; if(!link){tg.showAlert('Pon tu link de canal');return;} http://tg.showAlert('Promocion creada! Paga por Yape al admin y tu anuncio sale hoy.');}
+function monetizar(){let c=document.getElementById('miCanal').value; if(!c){tg.showAlert('Pon tu canal');return;} http://tg.showAlert('Solicitud enviada! GRAMER revisara tu canal '+c+' y te pagara $2-$9/dia');}
+function vincular(){tg.showAlert('Cuentas vinculadas en GRAMER PERU EARN');}
+</script>
+</body>
+</html>
